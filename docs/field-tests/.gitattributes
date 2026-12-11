@@ -1,0 +1,6 @@
+RoverAid_Final_Demo.mp4 filter=lfs diff=lfs merge=lfs -text
+*.jsonl.gz binary
+*.npz binary
+*.png binary
+*.zip binary
+*.csv -text
