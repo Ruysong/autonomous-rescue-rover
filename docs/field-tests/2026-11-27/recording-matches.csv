@@ -1,5 +1,5 @@
 film,session_KST,edited_source_filename,timestamped_original,recording_start_KST,both_files_sha256
-02,125706,RoverAid 2026-11-27 12-58-28.mp4,RoverAid 2026-11-27 12-58-28.mp4,12:58:28,a5479191adf277184708f39a531e7e3fc8fe38e7b46e7119b3c1257e8bf68fbe
-03,131523,구름다리 gui화면.mp4,RoverAid 2026-11-27 13-17-24.mp4,13:17:24,8afedc2572adf0ee7cd9b7418f38a20607797719a5d58e77c366a3ada18c13c6
-04,133158,일반 l자  gui.mp4,RoverAid 2026-11-27 13-35-37.mp4,13:35:37,1d25598acc472a42ca20ef3bb753def00bc1c5d74eac9115e9424f1e85be1310
-05,135144,암전 gui.mp4,RoverAid 2026-11-27 13-52-00.mp4,13:52:00,8056cd4ddc6eba715f42813a8c89a282680dc1a699636d387082560fd999bb0b
+02,125706,source-footage/02-elevator-lobby/operator-screen.mp4,RoverAid 2026-11-27 12-58-28.mp4,12:58:28,a5479191adf277184708f39a531e7e3fc8fe38e7b46e7119b3c1257e8bf68fbe
+03,131523,source-footage/03-glass-walkway/operator-screen.mp4,RoverAid 2026-11-27 13-17-24.mp4,13:17:24,8afedc2572adf0ee7cd9b7418f38a20607797719a5d58e77c366a3ada18c13c6
+04,133158,source-footage/04-normal-l-course/operator-screen.mp4,RoverAid 2026-11-27 13-35-37.mp4,13:35:37,1d25598acc472a42ca20ef3bb753def00bc1c5d74eac9115e9424f1e85be1310
+05,135144,source-footage/05-camera-cover-l-course/operator-screen.mp4,RoverAid 2026-11-27 13-52-00.mp4,13:52:00,8056cd4ddc6eba715f42813a8c89a282680dc1a699636d387082560fd999bb0b

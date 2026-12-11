@@ -1,4 +1,6 @@
 # Byte-compiled / optimized / DLL files
+/output/
+*.pt
 __pycache__/
 *.py[codz]
 *$py.class
@@ -216,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RoverAid run logs and saved maps (laptop/navigation/run_explore.py)
+/logs/
+/RoverAid Demo.exe
+
+# Local AI assets
+/models/
+/runtime/
+*.gguf
