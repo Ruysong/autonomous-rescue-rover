@@ -1,6 +1,6 @@
 """RoverAid Pico 2 firmware (MicroPython). Runs at boot as main.py.
 
-Pin map = 전장_설계도 5-0 배정표 (11/6). Protocol over USB CDC, one line per message:
+Pin map = wiring plan and GPIO assignments. Protocol over USB CDC, one line per message:
 
   Pi -> Pico
     C,<v_left>,<v_right>,<a_fl>,<a_fr>,<a_rl>,<a_rr>   v in [-1, 1] (duty, + = forward), a in deg (0 = straight)

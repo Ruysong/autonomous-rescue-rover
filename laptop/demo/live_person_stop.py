@@ -28,15 +28,15 @@ from laptop.perception.person_detector import PersonDetector
 
 
 REASON_TEXT = {
-    "PERSON DETECTED": "사람 탐지 → 정지",
-    "MANUAL STOP": "수동 STOP → 정지",
-    "VIDEO NOT FRESH": "영상 지연·끊김 → 정지",
-    "PI NOT READY": "Pi 연결 대기 → 정지",
-    "CONTROL PAUSED": "조종 대기",
-    "KEY RELEASED": "키를 놓아 정지",
-    "FORWARD": "전진 명령 중",
-    "REVERSE": "후진 명령 중",
-    "COMMAND SEND FAILED": "명령 전송 실패 → 정지",
+    "PERSON DETECTED": "STOPPED: PERSON DETECTED",
+    "MANUAL STOP": "STOPPED BY OPERATOR",
+    "VIDEO NOT FRESH": "STOPPED: VIDEO UNAVAILABLE",
+    "PI NOT READY": "STOPPED: WAITING FOR PI",
+    "CONTROL PAUSED": "CONTROL PAUSED",
+    "KEY RELEASED": "STOPPED: KEY RELEASED",
+    "FORWARD": "FORWARD COMMAND",
+    "REVERSE": "REVERSE COMMAND",
+    "COMMAND SEND FAILED": "STOPPED: COMMAND FAILED",
 }
 
 
@@ -112,7 +112,7 @@ class LivePersonStopApp:
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
         self.root = tk.Tk()
-        self.root.title("로버 | 수동 조종 + 사람 탐지 정지")
+        self.root.title("RoverAid | Manual drive and person detection")
         self.root.configure(bg="#101820")
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.controller = ManualSafetyController(args.throttle, args.max_frame_age)
@@ -153,39 +153,39 @@ class LivePersonStopApp:
         panel = tk.Frame(outer, bg="#101820", width=310, padx=16)
         panel.pack(side="right", fill="y")
 
-        title = tk.Label(panel, text="로버 조종 · 사람 탐지", font=("Malgun Gothic", 19, "bold"),
+        title = tk.Label(panel, text="Manual drive and person detection", font=("Segoe UI", 19, "bold"),
                          fg="white", bg="#101820")
         title.pack(anchor="w", pady=(0, 18))
-        mode_text = ("Pi 실모터 연결 대기" if self.args.pi_real else
-                     "Pi Mock 연결 대기" if self.args.pi_mock else "화면 시뮬레이션")
+        mode_text = ("Waiting for Pi controller" if self.args.pi_real else
+                     "Waiting for mock Pi controller" if self.args.pi_mock else "Display simulation")
         self.mode_label = self._label(panel, mode_text)
-        self.reason_label = self._label(panel, "정지 · 시작 중", size=17)
+        self.reason_label = self._label(panel, "Stopped · Starting", size=17)
         self.reason_label.configure(bg="#4a2020", fg="white", padx=10, pady=14)
         self.speed_label = self._label(
-            panel, f"현재 요청 0% · 설정 {self.controller.drive_throttle * 100:.0f}%", size=17
+            panel, f"Requested duty 0% · Limit {self.controller.drive_throttle * 100:.0f}%", size=17
         )
         self.speed_bar = ttk.Progressbar(panel, maximum=100, value=0)
         self.speed_bar.pack(fill="x", pady=(0, 8))
-        self._label(panel, "명령 비율 표시 · 실제 주행속도는 아직 측정하지 않음", size=10)
-        self.confidence_label = self._label(panel, "사람: 미탐지")
-        self.telemetry_label = self._label(panel, "실제 모터 속도: 측정값 없음")
+        self._label(panel, "Display shows requested duty", size=10)
+        self.confidence_label = self._label(panel, "No person detected")
+        self.telemetry_label = self._label(panel, "Wheel speed: no measurement")
         self.error_label = self._label(panel, "", color="#ffad8f")
 
-        self.enable_button = ttk.Button(panel, text="수동 조종 시작", command=self._enable)
+        self.enable_button = ttk.Button(panel, text="Start manual control", command=self._enable)
         self.enable_button.pack(fill="x", pady=(16, 6))
-        self.forward_button = ttk.Button(panel, text="누르고 있는 동안 전진 (W)")
+        self.forward_button = ttk.Button(panel, text="Hold W to drive forward")
         self.forward_button.pack(fill="x", pady=6)
-        self.reverse_button = ttk.Button(panel, text="누르고 있는 동안 후진 (S)")
+        self.reverse_button = ttk.Button(panel, text="Hold S to reverse")
         self.reverse_button.pack(fill="x", pady=6)
-        ttk.Button(panel, text="즉시 정지 (Space)", command=self._manual_stop).pack(fill="x", pady=(18, 6))
-        ttk.Button(panel, text="정지 잠금 해제 (R)", command=self._reset).pack(fill="x", pady=6)
-        self._label(panel, "사람 발견 시 주행 명령이 차단됩니다.\n"
-                    "다시 움직이려면 잠금 해제 후 수동 조종을 시작하세요.", size=10)
+        ttk.Button(panel, text="Stop (Space)", command=self._manual_stop).pack(fill="x", pady=(18, 6))
+        ttk.Button(panel, text="Clear stop latch (R)", command=self._reset).pack(fill="x", pady=6)
+        self._label(panel, "Person detection blocks drive commands.\n"
+                    "Clear the latch and start manual control to resume.", size=10)
 
     @staticmethod
     def _label(parent: tk.Widget, value: str, size: int = 12,
                color: str = "#dce8ef") -> tk.Label:
-        label = tk.Label(parent, text=value, font=("Malgun Gothic", size), fg=color,
+        label = tk.Label(parent, text=value, font=("Segoe UI", size), fg=color,
                          bg="#101820", justify="left", wraplength=290)
         label.pack(anchor="w", pady=6)
         return label
@@ -284,26 +284,26 @@ class LivePersonStopApp:
         moving = decision.throttle != 0
         reason_text = REASON_TEXT.get(decision.reason, decision.reason)
         self.reason_label.configure(
-            text=f"{'주행 요청' if moving else '정지'} · {reason_text}",
+            text=f"{'Driving' if moving else 'Stopped'} · {reason_text}",
             bg="#173c2b" if moving else "#4a2020",
         )
         self.speed_label.configure(
-            text=f"현재 요청 {abs(decision.throttle) * 100:.0f}%"
-                 + (" 전진" if decision.throttle > 0 else " 후진" if decision.throttle < 0 else "")
-                 + f" · 설정 {self.controller.drive_throttle * 100:.0f}%"
+            text=f"Requested duty {abs(decision.throttle) * 100:.0f}%"
+                 + (" forward" if decision.throttle > 0 else " reverse" if decision.throttle < 0 else "")
+                 + f" · Limit {self.controller.drive_throttle * 100:.0f}%"
         )
         self.speed_bar.configure(value=abs(decision.throttle) * 100)
         confidence = self.controller.detected_person_confidence or self.controller.last_person_confidence
         self.confidence_label.configure(
-            text="사람: 미탐지" if confidence is None else f"사람 탐지 신뢰도: {confidence:.2f}"
+            text="No person detected" if confidence is None else f"Person confidence: {confidence:.2f}"
         )
         if self.args.pi_mock or self.args.pi_real:
             mode = self.last_telemetry.get("mode") if self.last_telemetry else "no telemetry"
-            kind = "실모터" if self.args.pi_real else "Mock"
-            self.mode_label.configure(text=f"Pi {kind}: {mode} | {'연결' if pi_ready else '대기'}")
+            kind = "hardware" if self.args.pi_real else "Mock"
+            self.mode_label.configure(text=f"Pi {kind}: {mode} | {'connected' if pi_ready else 'waiting'}")
             if self.last_telemetry is not None:
                 self.telemetry_label.configure(
-                    text="Pi가 받은 명령: {:.2f} · 안전 상태: {} (실측 속도 아님)".format(
+                    text="Pi command: {:.2f} · Safety state: {}".format(
                         self.last_telemetry["motor_speed"], self.last_telemetry["safety_state"]
                     )
                 )

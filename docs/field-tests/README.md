@@ -1,6 +1,6 @@
 # Field demonstrations
 
-[Play the final film](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4) · [Open the video file](RoverAid_Final_Demo.mp4) · [Original camera and operator-screen recordings](https://github.com/Ruysong/autonomous-rescue-rover/tree/8d2806e032298210c5dfaf1f5e097ab835ffbe60/docs/demo-evidence/final-presentation)
+[Play the final film](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4) · [Open the video file](RoverAid_Final_Demo.mp4) · [Original camera and operator-screen recordings](source-footage/)
 
 [Classroom rover photograph](rover-in-classroom.jpg)
 
@@ -19,6 +19,6 @@ The chapter times below refer to the 10:04 edited film. Session IDs refer to the
 - [Session inventory](2026-11-27/sessions.csv) lists all 11 recovered November 27 sessions, including setup and restarts. The four matched recordings have [SHA-256 matches against the timestamped console videos](2026-11-27/recording-matches.csv). The seven additional sessions are indexed by time because their film chapters could not be established.
 - Each folder contains the full event stream as `events.jsonl.gz` and the four Pi console channels in `pi-console.zip`. Where saved, `map.png` is the viewable occupancy grid and `map.npz` contains numeric map data. An empty console file means the channel wrote no text. Private network addresses and home-directory account names in console text are masked.
 - The JSONL contains time-stamped messages, including any recorded scans, telemetry, commands and person alerts. Counts in the inventory cover **whole sessions**. The classroom CSV timelines use the filmed autonomous intervals. A track ID or a count of alerts does not give a unique-person count. Person-alert photographs remain in the team’s local archive. The event streams retain their track IDs, bearings as image-side labels, and model scores.
-- [Checksums](2026-11-27/checksums.csv) identify the compressed files, original JSONL contents, maps and CSV exports. The original [classroom evidence branch](https://github.com/Ruysong/autonomous-rescue-rover/tree/c8d9c94320061b41e22f8b214cf96615c2ae64a7/docs/demo-evidence/2026-11-27) also has compact replays of the two filmed intervals.
+- [Checksums](2026-11-27/checksums.csv) identify the compressed files, original JSONL contents, maps and CSV exports. The [classroom replays](2026-11-27/replays/) include compact versions for reconstructing the two maps.
 
-To read a session, decompress its event file with a gzip-capable tool. For map replay, use the [final software revision](https://github.com/Ruysong/autonomous-rescue-rover/tree/field-demo-2026-11-27) and pass the decompressed file path to `python -m laptop.navigation.run_explore --replay <events.jsonl> --no-view`. Replay uses the recorded data and runs without a rover.
+The [replay guide](../FINAL_DEMO.md#rebuild-a-field-map-without-the-rover) shows how to regenerate a map locally from a recorded session.
