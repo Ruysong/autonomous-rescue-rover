@@ -4,7 +4,7 @@ A six-wheel search rover built for the Software Capstone Design course at Sungky
 
 [**Watch the final demonstration · 10 min 04 s**](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4)  ·  [Field logs and maps](docs/field-tests/)  ·  [Filmed software revision](https://github.com/Ruysong/autonomous-rescue-rover/tree/field-demo-2026-11-27)
 
-[<img src="docs/field-tests/rover-in-classroom.jpg" width="630" alt="The six-wheel rover exploring the L-shaped classroom course">](docs/field-tests/RoverAid_Final_Demo.mp4)
+[<img src="docs/field-tests/field-preview.gif" width="620" alt="Five short excerpts: a grass slope, elevator lobby, glass passage, and two autonomous classroom searches">](docs/field-tests/RoverAid_Final_Demo.mp4)
 
 ## What the field tests showed
 

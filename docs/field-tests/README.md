@@ -2,6 +2,8 @@
 
 [Play the final film](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4) · [Open the video file](RoverAid_Final_Demo.mp4) · [Original camera and operator-screen recordings](https://github.com/Ruysong/autonomous-rescue-rover/tree/8d2806e032298210c5dfaf1f5e097ab835ffbe60/docs/demo-evidence/final-presentation)
 
+[Classroom rover photograph](rover-in-classroom.jpg)
+
 The chapter times below refer to the 10:04 edited film. Session IDs refer to the logger start in Korea Standard Time (UTC+9). A single logger session can include setup, other attempts, and time after a filmed segment.
 
 | Film chapter | Evidence and interpretation |
