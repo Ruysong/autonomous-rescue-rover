@@ -17,4 +17,4 @@ source install/setup.bash
 ros2 run rover_sandbox mock_encoder
 ```
 
-In a second sourced shell, run `ros2 run rover_sandbox encoder_listener` or record `/wheel_ticks` with `ros2 bag record --topics /wheel_ticks`. The [ROS 2 prototype snapshot](https://github.com/Ruysong/autonomous-rescue-rover/tree/11f72e820556ee4150637497627d42c3479ab9da/ros2) preserves the development notes.
+In a second sourced shell, run `ros2 run rover_sandbox encoder_listener` or record `/wheel_ticks` with `ros2 bag record --topics /wheel_ticks`.

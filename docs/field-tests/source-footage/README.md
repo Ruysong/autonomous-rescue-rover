@@ -1,13 +1,13 @@
 # Original field recordings
 
-The five folders contain the source clips for the [edited demonstration](../). Camera views and operator-screen recordings have separate files. The four matched screen recordings are listed in the [recording manifest](../2026-11-27/recording-matches.csv).
+The source clips are organized by the five chapters in the [final film](../). Open an individual file on GitHub to view or download it. Large files use Git LFS.
 
-| Folder | Scene |
-| --- | --- |
-| [Grass slope](01-grass-slope/) | Manual ascent and descent, with rover photographs |
-| [Elevator lobby](02-elevator-lobby/) | Pedestrian tracks and speed-cap response |
-| [Glass walkway](03-glass-walkway/) | Walkway travel, blocked doorway and pedestrian pause |
-| [Normal L-course](04-normal-l-course/) | Classroom search under normal lighting |
-| [Camera-cover L-course](05-camera-cover-l-course/) | LiDAR-only mapping and return to visual search |
+| Scene | Recordings | Corresponding result |
+| --- | --- | --- |
+| [Grass slope](01-grass-slope/) | Manual ascent, descent, and rover photographs | The field archive has footage and photos for this run. |
+| [Elevator lobby](02-elevator-lobby/) | [Operator screen](02-elevator-lobby/operator-screen.mp4) and [front view](02-elevator-lobby/front-view.mp4) | [Matched session](../2026-11-27/125706/) |
+| [Glass walkway](03-glass-walkway/) | [Operator screen](03-glass-walkway/operator-screen.mp4) and [pedestrian pause](03-glass-walkway/pedestrian-pause.mp4), with rear views in the folder | [Matched session](../2026-11-27/131523/) |
+| [Normal L-course](04-normal-l-course/) | [Operator screen](04-normal-l-course/operator-screen.mp4), front and rear views | [Matched session](../2026-11-27/133158/) |
+| [Camera-cover L-course](05-camera-cover-l-course/) | [Operator screen](05-camera-cover-l-course/operator-screen.mp4), front and rear views | [Matched session](../2026-11-27/135144/) |
 
-The original files use Git LFS. Download a clip from its GitHub file page or fetch these paths with `git lfs pull --include="docs/field-tests/source-footage/**"`.
+The [recording manifest](../2026-11-27/recording-matches.csv) lists hashes for the four matched screen recordings.
