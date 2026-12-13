@@ -17,7 +17,7 @@ class MockEncoder(Node):
         self.left_count = 0
         self.right_count = 0
 
-        # 0.1초마다 timer_callback 호출 (10Hz)
+        # Publish simulated ticks every 0.1 seconds (10 Hz).
         self.timer = self.create_timer(
             0.1,
             self.timer_callback
@@ -26,7 +26,7 @@ class MockEncoder(Node):
         self.get_logger().info('Mock Encoder Started')
 
     def timer_callback(self):
-        # 가상의 엔코더 누적 카운트 증가
+        # Advance both simulated wheel counts.
         self.left_count += 10
         self.right_count += 10
 

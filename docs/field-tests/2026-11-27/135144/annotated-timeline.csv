@@ -1,4 +1,4 @@
-﻿시각_KST,영상_근사초,원본_JSONL_행,이벤트,메시지,세부_JSON
+﻿time_kst,screen_recording_offset_s,jsonl_line,event,message_type,data_json
 2026-11-27T13:51:45.139+09:00,-14.86,1,model_ready,,"{""status"":""ready"",""started_here"":false,""endpoint"":""http://127.0.0.1:8091"",""backend"":""existing server""}"
 2026-11-27T13:51:45.139+09:00,-14.86,2,sensor_mode,,"{""mode"":""WAIT_CAMERA"",""reason"":""Waiting for usable camera"",""paused"":true,""speed_limit_mps"":0.0}"
 2026-11-27T13:51:45.207+09:00,-14.793,14,out,path,"{""_version"":""1.2"",""type"":""path"",""id"":1,""speed"":0.0,""points"":[]}"

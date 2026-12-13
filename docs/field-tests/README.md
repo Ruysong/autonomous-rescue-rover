@@ -1,24 +1,24 @@
-# Field demonstrations
+# Field results and evidence
 
-[Play the final film](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4) · [Open the video file](RoverAid_Final_Demo.mp4) · [Original camera and operator-screen recordings](source-footage/)
+The 10:04 film combines five field demonstrations. The links below lead to the clips, the recorded runs, and notes on what to verify in each one.
 
-[Classroom rover photograph](rover-in-classroom.jpg)
+[Play the final film](https://media.githubusercontent.com/media/Ruysong/autonomous-rescue-rover/main/docs/field-tests/RoverAid_Final_Demo.mp4) · [Original recordings](source-footage/) · [Rebuild a recorded map](../FINAL_DEMO.md#rebuild-a-field-map-without-the-rover)
 
-The chapter times below refer to the 10:04 edited film. Session IDs refer to the logger start in Korea Standard Time (UTC+9). A single logger session can include setup, other attempts, and time after a filmed segment.
+| Chapter in final film | Trial | Evidence and interpretation |
+| --- | --- | --- |
+| 00:05 | Grass slope | The operator drives uphill and downhill. [Original clips and photos](source-footage/01-grass-slope/) document manual mobility. |
+| 01:01 | Elevator lobby | The console tracks pedestrians and lowers the commanded speed cap for a person in the approach zone. [Matched session and screen recording](2026-11-27/125706/) |
+| 02:56 | Glass walkway | LiDAR returns mark the sides of the walkway. The follower stops at the closed door. A separate pause test starts at 04:42. [Matched session and clips](2026-11-27/131523/) |
+| 05:12 | Normal L-course | The rover changes direction during autonomous search and reports a person on the right. [Map and timeline](2026-11-27/133158/) |
+| 08:13 | Camera-cover L-course | The rover continues LiDAR-only mapping for 70.12 s. A person alert follows 2.58 s after visual search resumes. [Mode changes and map](2026-11-27/135144/) |
 
-| Film chapter | Evidence and interpretation |
-| --- | --- |
-| 1 · Grass slope, 00:05 | The exterior clips show manual ascent and descent. The material available to the team has no matched sensor log for this sequence. Slope angle and maximum grade were not measured. |
-| 2 · Elevator lobby, 01:01 | [12:57:06 session](2026-11-27/125706/). The 12:58:28 console recording overlaps this session. Track labels are local to the tracker. The filmed slowdown, a later link timeout and the operator stop are separate events. |
-| 3 · Glass walkway, 02:56 | [13:15:23 session](2026-11-27/131523/), matched to the 13:17:24 screen recording. Side-wall returns during travel, a blocked path at the door and a separate pedestrian pause/resume test (04:42 in the film) answer different questions. |
-| 4 · Normal L-course, 05:12 | [Full session](2026-11-27/133158/) · [filmed event timeline](2026-11-27/133158/events.csv). Six accepted goals, an alert on the right and a subsequent operator E-stop. |
-| 5 · Camera-cover L-course, 08:13 | [Full session](2026-11-27/135144/) · [filmed event timeline](2026-11-27/135144/events.csv). Five goal selections during 70.12 s of LiDAR-only search. A person alert followed 2.58 s after vision returned. |
+The L-course trials show supervised autonomous search in two conditions. The operator ended both with an E-stop. The remaining demonstrations show individual motion and perception capabilities in their recorded settings.
 
-## What the archive contains
+## Read the evidence
 
-- [Session inventory](2026-11-27/sessions.csv) lists all 11 recovered November 27 sessions, including setup and restarts. The four matched recordings have [SHA-256 matches against the timestamped console videos](2026-11-27/recording-matches.csv). The seven additional sessions are indexed by time because their film chapters could not be established.
-- Each folder contains the full event stream as `events.jsonl.gz` and the four Pi console channels in `pi-console.zip`. Where saved, `map.png` is the viewable occupancy grid and `map.npz` contains numeric map data. An empty console file means the channel wrote no text. Private network addresses and home-directory account names in console text are masked.
-- The JSONL contains time-stamped messages, including any recorded scans, telemetry, commands and person alerts. Counts in the inventory cover **whole sessions**. The classroom CSV timelines use the filmed autonomous intervals. A track ID or a count of alerts does not give a unique-person count. Person-alert photographs remain in the team’s local archive. The event streams retain their track IDs, bearings as image-side labels, and model scores.
-- [Checksums](2026-11-27/checksums.csv) identify the compressed files, original JSONL contents, maps and CSV exports. The [classroom replays](2026-11-27/replays/) include compact versions for reconstructing the two maps.
+- The [session inventory](2026-11-27/sessions.csv) indexes **11** recovered sessions. The [recording manifest](2026-11-27/recording-matches.csv) lists the four video matches and the SHA-256 hashes. The other seven sessions are listed by time.
+- Session folders contain the full event stream (`events.jsonl.gz`), Pi console output (`pi-console.zip`), and a saved map when available. Exported event CSVs use short labels such as `person_found`, `sensor_mode`, and `operator_stop`.
+- The session inventory counts every event within a logger session, including setup and other attempts. The classroom event timelines cover the filmed autonomous interval. A track ID identifies an observation stream within a session. It can change after an occlusion.
+- The [file checksums](2026-11-27/checksums.csv) identify the published files. The [compact classroom replays](2026-11-27/replays/) contain the scan history needed for the replay procedure.
 
-The [replay guide](../FINAL_DEMO.md#rebuild-a-field-map-without-the-rover) shows how to regenerate a map locally from a recorded session.
+[Session archive and file guide](2026-11-27/) · [System architecture](../architecture/)

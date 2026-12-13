@@ -1,4 +1,4 @@
-﻿시각_KST,영상_근사초,원본_JSONL_행,시연_진행상태,센서모드,제어모드,보호상태,estop,직전_송신_속도상한_mps,왼쪽_duty,오른쪽_duty,왼쪽_엔코더,오른쪽_엔코더,odom_x_m,odom_y_m,odom_yaw_rad,map_x_m,map_y_m,map_yaw_rad,LiDAR,경로_id,경로추종상태
+﻿time_kst,screen_recording_offset_s,jsonl_line,trial_phase,sensor_mode,control_mode,protection_state,estop,last_sent_speed_cap_mps,duty_left,duty_right,encoder_ticks_left,encoder_ticks_right,odom_x_m,odom_y_m,odom_yaw_rad,map_x_m,map_y_m,map_yaw_rad,LiDAR,path_id,follower_state
 2026-11-27T13:51:45.169+09:00,-14.83,3,standby,WAIT_CAMERA,manual,stopped,False,,0.0,0.0,-1152985,-63660,0.0,0.0,0.0,0.0,0.0,0.0,False,-1,idle
 2026-11-27T13:51:45.169+09:00,-14.83,4,standby,WAIT_CAMERA,manual,blocked,False,,0.0,0.0,-1152985,-63660,0.0,0.0,0.0,0.0,0.0,0.0,False,-1,idle
 2026-11-27T13:51:45.169+09:00,-14.83,5,standby,WAIT_CAMERA,manual,blocked,False,,0.0,0.0,-1152985,-63660,0.0,0.0,0.0,0.0,0.0,0.0,False,-1,idle
